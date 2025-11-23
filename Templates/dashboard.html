@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Roster Dashboard</h2>
+    <p>Select a player to view performance logs and progress charts.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in players %}
+            <tr>
+                <td>{{ player.Jersey_Number }}</td>
+                <td>{{ player.Name }}</td>
+                <td>{{ player.Position }}</td>
+                <td>
+                    <a href="{{ url_for('player_view', player_id=player.Player_ID) }}" class="btn">View Data</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
