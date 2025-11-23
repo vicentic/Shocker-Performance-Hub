@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Log New Performance</h2>
+    <form method="POST" style="max-width: 400px;">
+        <div style="margin-bottom: 15px;">
+            <label>Select Player:</label><br>
+            <select name="player_id" required style="width: 100%; padding: 8px;">
+                {% for player in players %}
+                    <option value="{{ player.Player_ID }}">{{ player.Name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Select Drill:</label><br>
+            <select name="drill_id" required style="width: 100%; padding: 8px;">
+                {% for drill in drills %}
+                    <option value="{{ drill.Drill_ID }}">{{ drill.Name }} ({{ drill.Measurement }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Select Session:</label><br>
+            <select name="session_id" required style="width: 100%; padding: 8px;">
+                {% for sess in sessions %}
+                    <option value="{{ sess.Session_ID }}">{{ sess.Session_Date }} - {{ sess.Location }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Result (Score/Time):</label><br>
+            <input type="text" name="result" required placeholder="e.g. 18 or 10.5" style="width: 100%; padding: 8px;">
+        </div>
+
+        <button type="submit" class="btn">Save Log</button>
+    </form>
+{% endblock %}
