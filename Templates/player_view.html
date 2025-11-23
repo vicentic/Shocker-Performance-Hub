@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>{{ player.Name }} (#{{ player.Jersey_Number }})</h2>
+    <a href="{{ url_for('dashboard') }}">&larr; Back to Roster</a>
+
+    <!-- CHART SECTION -->
+    <div style="margin: 30px 0; padding: 20px; border: 1px solid #eee;">
+        <h3>Performance Trend</h3>
+        <canvas id="performanceChart" width="400" height="150"></canvas>
+    </div>
+
+    <!-- DATA TABLE SECTION -->
+    <h3>Detailed Logs</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Drill</th>
+                <th>Result</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.Session_Date }}</td>
+                <td>{{ log.Drill_Name }} ({{ log.Measurement }})</td>
+                <td>{{ log.Result }}</td>
+                <td>
+                    <a href="{{ url_for('delete_log', log_id=log.Log_ID) }}" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- CHART JS SCRIPT -->
+    <script>
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+
+        const chartData = JSON.parse('{{ chart_data | tojson | safe }}');
+
+        const firstDrill = Object.keys(chartData)[0];
+
+        if (firstDrill) {
+            const myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: chartData[firstDrill].dates,
+                    datasets: [{
+                        label: firstDrill,
+                        data: chartData[firstDrill].scores,
+                        borderColor: '#ffc600',
+                        backgroundColor: 'rgba(255, 198, 0, 0.2)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        } else {
+            document.getElementById('performanceChart').style.display = 'none';
+            document.write("No drill data available to chart yet.");
+        }
+    </script>
+{% endblock %}
