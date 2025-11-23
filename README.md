@@ -2,7 +2,7 @@
 
 A CRUD application for tracking Wichita State Men's Basketball player performance in practice drills.
 
-Developed by Dusan Vicentic
+By Dusan Vicentic
 
 ## Tech Stack
 * Python
