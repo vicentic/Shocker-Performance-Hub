@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+shocker_hoops.db
+.DS_Store
